@@ -1,0 +1,273 @@
+{%- comment -%}
+  Hero Banner Section
+  Full-width hero with headline, subtext, CTAs, and optional background image
+{%- endcomment -%}
+
+<section class="hero-banner full-width" id="hero-banner-section">
+  <div class="hero-banner__bg">
+    {%- if section.settings.background_image != blank -%}
+      {{
+        section.settings.background_image
+        | image_url: width: 2400
+        | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.background_image.alt
+      }}
+    {%- else -%}
+      {%- comment -%} Gradient fallback {%- endcomment -%}
+      <div class="hero-banner__gradient"></div>
+    {%- endif -%}
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__content page-container">
+    <div class="hero-banner__body">
+
+      {%- if section.settings.badge_text != blank -%}
+        <span class="hero-banner__badge" id="hero-badge">{{ section.settings.badge_text }}</span>
+      {%- endif -%}
+
+      <h1 class="hero-banner__title" id="hero-title">
+        {%- if section.settings.title != blank -%}
+          {{ section.settings.title }}
+        {%- else -%}
+          Buy &amp; Sell Authenticated<br>
+          <span class="hero-banner__title-accent">Graded Slab Cards</span>
+        {%- endif -%}
+      </h1>
+
+      <p class="hero-banner__subtitle" id="hero-subtitle">
+        {%- if section.settings.subtitle != blank -%}
+          {{ section.settings.subtitle }}
+        {%- else -%}
+          100,000+ authenticated Pokémon, Yu-Gi-Oh!, One Piece &amp; sports slabs.
+          100% genuine. Graded &amp; verified.
+        {%- endif -%}
+      </p>
+
+      <div class="hero-banner__actions">
+        <a
+          href="{{ section.settings.cta_primary_url | default: routes.collections_url }}"
+          class="btn btn-primary btn-lg"
+          id="hero-cta-primary"
+        >
+          {{ section.settings.cta_primary_label | default: 'Browse Market' }}
+        </a>
+        <a
+          href="{{ section.settings.cta_secondary_url | default: '/pages/sell' }}"
+          class="btn btn-lg hero-banner__btn-outline"
+          id="hero-cta-secondary"
+        >
+          {{ section.settings.cta_secondary_label | default: 'Start Selling' }}
+        </a>
+      </div>
+
+      {%- comment -%} Trust micro-stats {%- endcomment -%}
+      <div class="hero-banner__stats" id="hero-stats">
+        <div class="hero-banner__stat">
+          <span class="hero-banner__stat-value">100K+</span>
+          <span class="hero-banner__stat-label">Authenticated Items</span>
+        </div>
+        <div class="hero-banner__stat-divider"></div>
+        <div class="hero-banner__stat">
+          <span class="hero-banner__stat-value">PSA · BGS · CGC</span>
+          <span class="hero-banner__stat-label">All Major Graders</span>
+        </div>
+        <div class="hero-banner__stat-divider"></div>
+        <div class="hero-banner__stat">
+          <span class="hero-banner__stat-value">100%</span>
+          <span class="hero-banner__stat-label">Authenticity Guarantee</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .hero-banner { min-height: 520px; }
+}
+
+/* Background */
+.hero-banner__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-banner__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-banner__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%);
+}
+.hero-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(10, 10, 20, 0.85) 0%, rgba(10, 10, 20, 0.5) 60%, rgba(10,10,20,0.2) 100%);
+}
+
+/* Content */
+.hero-banner__content {
+  position: relative;
+  z-index: 1;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+.hero-banner__body {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Badge */
+.hero-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.875rem;
+  background: rgba(212, 160, 23, 0.15);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #d4a017;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+/* Title */
+.hero-banner__title {
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  font-weight: 800;
+  color: white;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.hero-banner__title-accent {
+  color: #d4a017;
+}
+
+/* Subtitle */
+.hero-banner__subtitle {
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+/* Actions */
+.hero-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.hero-banner__btn-outline {
+  background: rgba(255,255,255,0.10);
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(4px);
+}
+.hero-banner__btn-outline:hover {
+  background: rgba(255,255,255,0.20);
+  border-color: rgba(255,255,255,0.6);
+  opacity: 1;
+}
+
+/* Stats */
+.hero-banner__stats {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+  flex-wrap: wrap;
+}
+.hero-banner__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero-banner__stat-value {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: white;
+}
+.hero-banner__stat-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+}
+.hero-banner__stat-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "🇮🇩 Indonesia's #1 Slab Marketplace"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheadline"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary CTA label",
+      "default": "Browse Market"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary CTA label",
+      "default": "Start Selling"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary CTA URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

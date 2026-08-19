@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+
+    {%- comment -%} SEO & Social Meta {%- endcomment -%}
+    {% render 'meta-tags' %}
+
+    {%- comment -%} Google Fonts — Plus Jakarta Sans {%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+
+    {%- comment -%} Critical CSS {%- endcomment -%}
+    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {%- comment -%} Base design system {%- endcomment -%}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    {%- comment -%} Mobile menu overlay {%- endcomment -%}
+    <div id="ipx-menu-overlay" class="mobile-overlay" aria-hidden="true"></div>
+
+    {%- comment -%} Mobile nav drawer {%- endcomment -%}
+    <nav id="ipx-mobile-menu" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav__header">
+        <a href="{{ routes.root_url }}" class="mobile-nav__logo" aria-label="ipx home">
+          <span class="logo-text">ipx</span>
+        </a>
+        <button id="ipx-mobile-close" class="mobile-nav__close" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-nav__search">
+        <form action="{{ routes.search_url }}" method="get" class="input-search ipx-search-form" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75a8.75 8.75 0 1 0 0 17.5 8.75 8.75 0 0 0 0-17.5M1.25 11.5c0-5.66 4.59-10.25 10.25-10.25S21.75 5.84 21.75 11.5 17.16 21.75 11.5 21.75 1.25 17.16 1.25 11.5m18.22 7.97a.75.75 0 0 1 1.06 0l2 2a.75.75 0 1 1-1.06 1.06l-2-2a.75.75 0 0 1 0-1.06" fill="currentColor"/>
+          </svg>
+          <input type="search" name="q" id="ipx-search-input-mobile" placeholder="Search authenticated slabs..." autocomplete="off">
+          <input type="hidden" name="type" value="product">
+        </form>
+      </div>
+      <ul class="mobile-nav__links">
+        <li><a href="{{ routes.root_url }}">Home</a></li>
+        <li><a href="{{ routes.collections_url }}">Market</a></li>
+        <li><a href="/pages/sell">Sell</a></li>
+        <li><a href="/pages/about">About</a></li>
+        <li><a href="/pages/how-it-works">How It Works</a></li>
+      </ul>
+      <div class="mobile-nav__actions">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="btn btn-outline" id="mobile-account-btn">My Account</a>
+        {%- endif -%}
+        <a href="{{ routes.cart_url }}" class="btn btn-primary" id="mobile-cart-btn">
+          View Cart
+          {%- if cart.item_count > 0 -%}
+            <span class="cart-count-badge ipx-cart-count">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+    </nav>
+
+    {%- comment -%} Header {%- endcomment -%}
+    {% sections 'header-group' %}
+
+    {%- comment -%} Page content {%- endcomment -%}
+    <main id="main-content" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {%- comment -%} Footer {%- endcomment -%}
+    {% sections 'footer-group' %}
+
+    {%- comment -%} Theme JS {%- endcomment -%}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {%- comment -%} Mobile menu close button {%- endcomment -%}
+    <script>
+      document.getElementById('ipx-mobile-close')?.addEventListener('click', function() {
+        document.getElementById('ipx-mobile-menu')?.classList.remove('is-open');
+        document.getElementById('ipx-menu-overlay')?.classList.remove('is-visible');
+        document.body.style.overflow = '';
+      });
+    </script>
+  </body>
+</html>
+
+

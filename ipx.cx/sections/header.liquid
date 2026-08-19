@@ -1,0 +1,365 @@
+<header id="ipx-header" class="ipx-header" role="banner">
+  {%- comment -%} Main header bar {%- endcomment -%}
+  <div class="ipx-header__main">
+    <div class="page-container ipx-header__inner">
+
+      {%- comment -%} Mobile: hamburger {%- endcomment -%}
+      <button
+        id="ipx-menu-toggle"
+        class="ipx-header__hamburger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="ipx-mobile-menu"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 5a.75.75 0 0 1 .75-.75h18a.75.75 0 0 1 0 1.5H3A.75.75 0 0 1 2.25 5Zm0 7a.75.75 0 0 1 .75-.75h18a.75.75 0 0 1 0 1.5H3A.75.75 0 0 1 2.25 12Zm0 7a.75.75 0 0 1 .75-.75h18a.75.75 0 0 1 0 1.5H3A.75.75 0 0 1 2.25 19Z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      {%- comment -%} Logo {%- endcomment -%}
+      <div class="ipx-header__logo-wrap">
+        <a href="{{ routes.root_url }}" class="ipx-header__logo" aria-label="ipx home">
+          <span class="ipx-logo">ipx</span>
+        </a>
+      </div>
+
+      {%- comment -%} Desktop search {%- endcomment -%}
+      <div class="ipx-header__search">
+        <form action="{{ routes.search_url }}" method="get" class="input-search ipx-search-form" role="search" id="desktop-search-form">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75a8.75 8.75 0 1 0 0 17.5 8.75 8.75 0 0 0 0-17.5M1.25 11.5c0-5.66 4.59-10.25 10.25-10.25S21.75 5.84 21.75 11.5 17.16 21.75 11.5 21.75 1.25 17.16 1.25 11.5m18.22 7.97a.75.75 0 0 1 1.06 0l2 2a.75.75 0 1 1-1.06 1.06l-2-2a.75.75 0 0 1 0-1.06" fill="currentColor"/>
+          </svg>
+          <input
+            type="search"
+            name="q"
+            placeholder="Search 100,000+ authenticated slabs..."
+            autocomplete="off"
+            aria-label="Search products"
+          >
+          <input type="hidden" name="type" value="product">
+        </form>
+      </div>
+
+      {%- comment -%} Desktop navigation {%- endcomment -%}
+      <nav class="ipx-header__nav" aria-label="Main navigation">
+        <a href="{{ routes.root_url }}" class="ipx-header__nav-link ipx-header__nav-link--active">Home</a>
+        <a href="{{ routes.collections_url }}" class="ipx-header__nav-link">Market</a>
+        <a href="/pages/sell" class="ipx-header__nav-link">Sell</a>
+      </nav>
+
+      {%- comment -%} Desktop icon actions {%- endcomment -%}
+      <div class="ipx-header__actions">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="ipx-header__icon-btn" aria-label="Account" id="account-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 1.5c-4.97 0-9 2.015-9 4.5v.75h18v-.75c0-2.485-4.03-4.5-9-4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {%- endif -%}
+
+        <a href="{{ routes.cart_url }}" class="ipx-header__icon-btn ipx-header__cart-btn" aria-label="Cart" id="cart-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 3h1.28c.79 0 1.42.62 1.49 1.41l.91 9.95c.11 1.26 1.17 2.23 2.44 2.23h8.07c1.14 0 2.13-.79 2.38-1.9l1.36-6.03c.28-1.26-.68-2.46-1.97-2.46H6.08" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.55 21a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm7.3 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          {%- if cart.item_count > 0 -%}
+            <span class="ipx-cart-badge ipx-cart-count" aria-label="{{ cart.item_count }} items in cart">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+
+        {%- comment -%} Login / Register buttons (desktop) {%- endcomment -%}
+        <div class="ipx-header__auth">
+          {%- if customer -%}
+            <a href="{{ routes.account_url }}" class="btn btn-outline btn-sm" id="my-account-desktop-btn">My Account</a>
+          {%- else -%}
+            <a href="{{ routes.account_login_url }}" class="btn btn-outline btn-sm" id="login-btn">Log in</a>
+            <a href="{{ routes.account_register_url }}" class="btn btn-primary btn-sm" id="register-btn">Sign up</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Mobile: search toggle & cart {%- endcomment -%}
+      <div class="ipx-header__mobile-actions">
+        <button id="ipx-search-toggle" class="ipx-header__icon-btn" aria-label="Toggle search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75a8.75 8.75 0 1 0 0 17.5 8.75 8.75 0 0 0 0-17.5M1.25 11.5c0-5.66 4.59-10.25 10.25-10.25S21.75 5.84 21.75 11.5 17.16 21.75 11.5 21.75 1.25 17.16 1.25 11.5m18.22 7.97a.75.75 0 0 1 1.06 0l2 2a.75.75 0 1 1-1.06 1.06l-2-2a.75.75 0 0 1 0-1.06" fill="currentColor"/>
+          </svg>
+        </button>
+        <a href="{{ routes.cart_url }}" class="ipx-header__icon-btn" aria-label="Cart" id="mobile-cart-icon-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 3h1.28c.79 0 1.42.62 1.49 1.41l.91 9.95c.11 1.26 1.17 2.23 2.44 2.23h8.07c1.14 0 2.13-.79 2.38-1.9l1.36-6.03c.28-1.26-.68-2.46-1.97-2.46H6.08" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.55 21a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm7.3 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          {%- if cart.item_count > 0 -%}
+            <span class="ipx-cart-badge ipx-cart-count">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  {%- comment -%} Mobile search drawer {%- endcomment -%}
+  <div id="ipx-search-drawer" class="ipx-search-drawer" aria-hidden="true">
+    <form action="{{ routes.search_url }}" method="get" class="input-search ipx-search-form page-container" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75a8.75 8.75 0 1 0 0 17.5 8.75 8.75 0 0 0 0-17.5M1.25 11.5c0-5.66 4.59-10.25 10.25-10.25S21.75 5.84 21.75 11.5 17.16 21.75 11.5 21.75 1.25 17.16 1.25 11.5m18.22 7.97a.75.75 0 0 1 1.06 0l2 2a.75.75 0 1 1-1.06 1.06l-2-2a.75.75 0 0 1 0-1.06" fill="currentColor"/>
+      </svg>
+      <input type="search" name="q" placeholder="Search authenticated slabs..." autocomplete="off">
+      <input type="hidden" name="type" value="product">
+    </form>
+  </div>
+
+  {%- comment -%} Category sub-nav {%- endcomment -%}
+  <div class="ipx-category-nav">
+    <div class="page-container ipx-category-nav__inner scrollbar-hidden drag-scroll">
+      {%- for link in section.settings.category_menu.links -%}
+        <a href="{{ link.url }}" class="ipx-category-nav__item" id="cat-nav-{{ forloop.index }}">{{ link.title }}</a>
+      {%- else -%}
+        <a href="/collections/pokemon" class="ipx-category-nav__item" id="cat-nav-pokemon">Pokémon</a>
+        <a href="/collections/yugioh" class="ipx-category-nav__item" id="cat-nav-yugioh">Yu-Gi-Oh!</a>
+        <a href="/collections/one-piece" class="ipx-category-nav__item" id="cat-nav-onepiece">One Piece</a>
+        <a href="/collections/sports" class="ipx-category-nav__item" id="cat-nav-sports">Sports</a>
+        <a href="/collections/magic" class="ipx-category-nav__item" id="cat-nav-magic">Magic: The Gathering</a>
+        <a href="/collections/psa-10" class="ipx-category-nav__item" id="cat-nav-psa10">PSA 10</a>
+        <a href="/collections/bgs" class="ipx-category-nav__item" id="cat-nav-bgs">BGS</a>
+        <a href="/collections/cgc" class="ipx-category-nav__item" id="cat-nav-cgc">CGC</a>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <hr class="divider">
+</header>
+
+{% stylesheet %}
+/* ── Header ── */
+.ipx-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: white;
+  transition: box-shadow 150ms ease-out;
+}
+.ipx-header--scrolled {
+  box-shadow: 0px 0px 8px 0px rgba(36,36,36,0.10);
+}
+.ipx-header__main {
+  background: white;
+}
+.ipx-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  min-height: 64px;
+}
+
+/* Logo */
+.ipx-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: #242424;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.ipx-header__logo-wrap {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+@media (min-width: 1024px) {
+  .ipx-header__logo-wrap { flex: none; justify-content: flex-start; }
+}
+
+/* Search */
+.ipx-header__search {
+  display: none;
+  flex: 1;
+  max-width: 480px;
+}
+@media (min-width: 1024px) {
+  .ipx-header__search { display: flex; }
+}
+
+/* Nav */
+.ipx-header__nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .ipx-header__nav { display: flex; }
+}
+.ipx-header__nav-link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+.ipx-header__nav-link:hover,
+.ipx-header__nav-link--active { color: #242424; opacity: 1; }
+
+/* Auth buttons */
+.ipx-header__auth {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+@media (min-width: 1024px) {
+  .ipx-header__auth { display: flex; }
+}
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+}
+
+/* Actions (icon buttons) */
+.ipx-header__actions {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+@media (min-width: 1024px) {
+  .ipx-header__actions { display: flex; }
+}
+.ipx-header__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #242424;
+  transition: background-color 150ms ease-out, opacity 150ms ease-out;
+  text-decoration: none;
+}
+.ipx-header__icon-btn:hover { background-color: #f9fafb; opacity: 1; }
+
+/* Mobile actions */
+.ipx-header__mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+@media (min-width: 1024px) {
+  .ipx-header__mobile-actions { display: none; }
+}
+
+/* Hamburger */
+.ipx-header__hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #242424;
+  padding: 0.25rem;
+  flex-shrink: 0;
+  transition: opacity 150ms ease-out;
+}
+.ipx-header__hamburger:hover { opacity: 0.7; }
+@media (min-width: 1024px) {
+  .ipx-header__hamburger { display: none; }
+}
+
+/* Cart badge */
+.ipx-cart-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #242424;
+  color: white;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Search drawer */
+.ipx-search-drawer {
+  display: none;
+  padding: 0.75rem 0;
+  border-top: 1px solid #f3f4f6;
+}
+.ipx-search-drawer.is-open { display: block; }
+@media (min-width: 1024px) {
+  .ipx-search-drawer { display: none !important; }
+}
+
+/* Category nav */
+.ipx-category-nav {
+  border-top: 1px solid #f3f4f6;
+}
+.ipx-category-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  cursor: default;
+}
+.ipx-category-nav__inner.dragging { cursor: grabbing; user-select: none; }
+.ipx-category-nav__item {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  text-decoration: none;
+  transition: all 150ms ease-out;
+  flex-shrink: 0;
+}
+.ipx-category-nav__item:hover {
+  background: #242424;
+  color: white;
+  border-color: #242424;
+  opacity: 1;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "category_menu",
+      "label": "Category sub-nav menu"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "Customer account menu",
+      "default": "customer-account-main-menu"
+    }
+  ]
+}
+{% endschema %}

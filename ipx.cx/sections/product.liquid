@@ -1,0 +1,471 @@
+{%- comment -%}
+  Product Page — Graded Slab Card Detail
+  Renders product image, grade badge, slab details, price, and add to cart
+{%- endcomment -%}
+
+{%- liquid
+  assign grading_company = product.metafields.slab.grading_company.value | upcase
+  assign grade = product.metafields.slab.grade.value
+  assign cert_number = product.metafields.slab.cert_number.value
+  assign card_set = product.metafields.slab.card_set.value
+  assign card_number = product.metafields.slab.card_number.value
+  assign condition_notes = product.metafields.slab.condition_notes.value
+
+  assign badge_label = grading_company
+  if grade != blank
+    assign badge_label = grading_company | append: ' ' | append: grade
+  endif
+
+  assign badge_class = 'badge-grade--sgc'
+  if grading_company == 'PSA'
+    if grade == '10'
+      assign badge_class = 'badge-grade--psa10'
+    else
+      assign badge_class = 'badge-grade--psa9'
+    endif
+  elsif grading_company == 'BGS' or grading_company == 'BCCG'
+    assign badge_class = 'badge-grade--bgs'
+  elsif grading_company == 'CGC'
+    assign badge_class = 'badge-grade--cgc'
+  elsif grading_company == 'ACE'
+    assign badge_class = 'badge-grade--ace'
+  endif
+
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<div class="product-page" id="product-page">
+  <div class="page-container product-page__container">
+
+    {%- comment -%} Image gallery {%- endcomment -%}
+    <div class="product-gallery" id="product-gallery">
+      <div class="product-gallery__main" id="product-gallery-main">
+        <img
+          id="ipx-product-main-image"
+          src="{{ product.featured_image | image_url: width: 800 }}"
+          alt="{{ product.featured_image.alt | default: product.title }}"
+          width="800"
+          height="800"
+          class="product-gallery__main-image"
+          fetchpriority="high"
+        >
+        {%- if badge_label != blank -%}
+          <div class="product-gallery__badge">
+            <span class="badge-grade {{ badge_class }}">{{ badge_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if product.available == false -%}
+          <div class="product-gallery__sold-overlay" aria-hidden="true">SOLD</div>
+        {%- endif -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <div class="product-gallery__thumbs" id="product-gallery-thumbs">
+          {%- for image in product.images -%}
+            <button
+              class="product-thumb {% if forloop.first %}is-active{% endif %}"
+              id="thumb-{{ forloop.index }}"
+              data-src="{{ image | image_url: width: 800 }}"
+              data-srcset="{{ image | image_url: width: 400 }} 400w, {{ image | image_url: width: 800 }} 800w"
+              aria-label="View image {{ forloop.index }}"
+            >
+              <img
+                src="{{ image | image_url: width: 120 }}"
+                alt="{{ image.alt | default: product.title }}"
+                width="60"
+                height="60"
+                loading="lazy"
+              >
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Product info {%- endcomment -%}
+    <div class="product-info" id="product-info">
+
+      {%- comment -%} Breadcrumb {%- endcomment -%}
+      <nav class="product-breadcrumb" aria-label="Breadcrumb" id="product-breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="{{ routes.collections_url }}">Market</a>
+        {%- if collection -%}
+          <span aria-hidden="true">›</span>
+          <a href="{{ collection.url }}">{{ collection.title }}</a>
+        {%- endif -%}
+      </nav>
+
+      {%- comment -%} Title & Badge {%- endcomment -%}
+      {%- if badge_label != blank -%}
+        <span class="badge-grade {{ badge_class }}" style="margin-bottom: 0.5rem; display: inline-flex;">{{ badge_label }}</span>
+      {%- endif -%}
+
+      <h1 class="product-info__title" id="product-title">{{ product.title }}</h1>
+
+      {%- comment -%} Price {%- endcomment -%}
+      <div class="product-info__price" id="product-price">
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span class="product-info__price-compare">{{ current_variant.compare_at_price | money }}</span>
+          <span class="product-info__price-sale">{{ current_variant.price | money }}</span>
+          <span class="product-info__price-save">
+            Save {{ current_variant.compare_at_price | minus: current_variant.price | money }}
+          </span>
+        {%- else -%}
+          <span class="product-info__price-amount">{{ current_variant.price | money }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Slab details table {%- endcomment -%}
+      {%- if grading_company != blank or cert_number != blank or card_set != blank -%}
+        <div class="product-slab-details" id="product-slab-details">
+          <h2 class="product-slab-details__title">Slab Details</h2>
+          <table class="product-slab-details__table">
+            {%- if grading_company != blank -%}
+              <tr>
+                <td class="product-slab-details__label">Grading Company</td>
+                <td class="product-slab-details__value">{{ grading_company }}</td>
+              </tr>
+            {%- endif -%}
+            {%- if grade != blank -%}
+              <tr>
+                <td class="product-slab-details__label">Grade</td>
+                <td class="product-slab-details__value">
+                  <span class="badge-grade {{ badge_class }}">{{ grade }}</span>
+                </td>
+              </tr>
+            {%- endif -%}
+            {%- if cert_number != blank -%}
+              <tr>
+                <td class="product-slab-details__label">Cert Number</td>
+                <td class="product-slab-details__value product-slab-details__value--mono">{{ cert_number }}</td>
+              </tr>
+            {%- endif -%}
+            {%- if card_set != blank -%}
+              <tr>
+                <td class="product-slab-details__label">Card Set</td>
+                <td class="product-slab-details__value">{{ card_set }}</td>
+              </tr>
+            {%- endif -%}
+            {%- if card_number != blank -%}
+              <tr>
+                <td class="product-slab-details__label">Card Number</td>
+                <td class="product-slab-details__value">{{ card_number }}</td>
+              </tr>
+            {%- endif -%}
+          </table>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Add to Cart form {%- endcomment -%}
+      {%- form 'product', product, class: 'ipx-add-to-cart-form', id: 'product-add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+
+        <div class="product-info__actions">
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg btn-add-to-cart"
+            id="add-to-cart-btn"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {%- if current_variant.available -%}
+              Add to Cart
+            {%- else -%}
+              Sold Out
+            {%- endif -%}
+          </button>
+
+          <a
+            href="{{ product.url }}/buy"
+            class="btn btn-accent btn-lg"
+            id="buy-now-btn"
+            {% unless current_variant.available %}style="pointer-events:none;opacity:0.5;"{% endunless %}
+          >
+            Buy Now
+          </a>
+        </div>
+      {%- endform -%}
+
+      {%- comment -%} Trust signals {%- endcomment -%}
+      <div class="product-info__trust" id="product-trust">
+        <span>🔒 Authenticity Guaranteed</span>
+        <span>📦 Insured Shipping</span>
+        <span>↩️ Buyer Protection</span>
+      </div>
+
+      {%- comment -%} Description {%- endcomment -%}
+      {%- if product.description != blank -%}
+        <div class="product-info__desc" id="product-description">
+          <h2 class="product-info__desc-title">Description</h2>
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Condition notes {%- endcomment -%}
+      {%- if condition_notes != blank -%}
+        <div class="product-info__notes" id="product-notes">
+          <h3>Condition Notes</h3>
+          <p>{{ condition_notes }}</p>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.product-page {
+  padding: 2rem 0 4rem;
+}
+.product-page__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .product-page__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+@media (min-width: 1024px) {
+  .product-page__container { gap: 4rem; }
+}
+
+/* Gallery */
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: sticky;
+  top: 140px;
+}
+.product-gallery__main {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #f9fafb;
+  aspect-ratio: 1;
+}
+.product-gallery__main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1rem;
+}
+.product-gallery__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+.product-gallery__sold-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(36,36,36,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+.product-gallery__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+.product-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: #f3f4f6;
+  flex-shrink: 0;
+  padding: 0;
+  transition: border-color 150ms ease-out;
+}
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-thumb.is-active { border-color: #242424; }
+.product-thumb:hover { border-color: #9ca3af; }
+
+/* Breadcrumb */
+.product-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  color: #9ca3af;
+}
+.product-breadcrumb a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+.product-breadcrumb a:hover { color: #374151; opacity: 1; }
+
+/* Product info */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.product-info__title {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: #242424;
+  line-height: 1.25;
+}
+
+/* Price */
+.product-info__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.product-info__price-amount {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: #242424;
+}
+.product-info__price-compare {
+  font-size: 1rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+.product-info__price-sale {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: #dc2626;
+}
+.product-info__price-save {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #16a34a;
+  background: #f0fdf4;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+/* Slab details */
+.product-slab-details {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.125rem;
+}
+.product-slab-details__title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  margin-bottom: 0.875rem;
+}
+.product-slab-details__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.product-slab-details__table tr + tr td {
+  border-top: 1px solid #e5e7eb;
+}
+.product-slab-details__label {
+  font-size: 0.8125rem;
+  color: #6b7280;
+  padding: 0.5rem 0;
+  padding-right: 1rem;
+  white-space: nowrap;
+  width: 44%;
+}
+.product-slab-details__value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #242424;
+  padding: 0.5rem 0;
+}
+.product-slab-details__value--mono {
+  font-family: monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Actions */
+.product-info__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.product-info__actions .btn {
+  flex: 1;
+  min-width: 140px;
+}
+.btn-add-to-cart:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+.btn--success {
+  background: #16a34a !important;
+}
+
+/* Trust signals */
+.product-info__trust {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+.product-info__trust span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Description */
+.product-info__desc-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #242424;
+  margin-bottom: 0.625rem;
+}
+.product-info__desc {
+  font-size: 0.9375rem;
+  color: #374151;
+  line-height: 1.7;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.25rem;
+}
+.product-info__notes {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 0.625rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #92400e;
+}
+.product-info__notes h3 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.375rem;
+  color: #78350f;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product Page"
+}
+{% endschema %}

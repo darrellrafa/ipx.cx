@@ -1,0 +1,131 @@
+{%- comment -%}
+  Trust Banner Section — 3-column authenticity/trust callouts
+{%- endcomment -%}
+
+<section class="trust-banner-section" id="trust-banner-section">
+  <div class="page-container">
+    <div class="trust-banner__grid">
+
+      {%- for block in section.blocks -%}
+        <div class="trust-item" id="trust-item-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <div class="trust-item__icon">
+            {{ block.settings.emoji | default: '✅' }}
+          </div>
+          <div>
+            <h3 class="trust-item__title">{{ block.settings.title }}</h3>
+            <p class="trust-item__desc">{{ block.settings.description }}</p>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="trust-item" id="trust-item-authentic">
+          <div class="trust-item__icon">🔒</div>
+          <div>
+            <h3 class="trust-item__title">100% Authentic</h3>
+            <p class="trust-item__desc">Every slab is verified for authenticity before listing. We only accept graded cards from PSA, BGS, CGC, SGC, and ACE.</p>
+          </div>
+        </div>
+        <div class="trust-item" id="trust-item-graded">
+          <div class="trust-item__icon">⭐</div>
+          <div>
+            <h3 class="trust-item__title">Graded & Verified</h3>
+            <p class="trust-item__desc">All cards come in sealed slabs from recognized grading companies. Grade and cert number are verified before shipment.</p>
+          </div>
+        </div>
+        <div class="trust-item" id="trust-item-shipping">
+          <div class="trust-item__icon">🚚</div>
+          <div>
+            <h3 class="trust-item__title">Insured Shipping</h3>
+            <p class="trust-item__desc">All orders shipped with full insurance coverage. Your slabs are protected from purchase all the way to your door.</p>
+          </div>
+        </div>
+      {%- endfor -%}
+
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.trust-banner-section {
+  padding: 2.5rem 0;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  margin: 2rem 0;
+}
+.trust-banner__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+@media (min-width: 640px) {
+  .trust-banner__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .trust-banner__grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust Banner",
+  "max_blocks": 6,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Icon emoji",
+          "default": "✅"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Trust Point"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "We guarantee the best experience for buyers and sellers."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Banner",
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "emoji": "🔒",
+            "title": "100% Authentic",
+            "description": "Every slab is verified for authenticity before listing. We only accept graded cards from PSA, BGS, CGC, SGC, and ACE."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "emoji": "⭐",
+            "title": "Graded & Verified",
+            "description": "All cards come in sealed slabs from recognized grading companies. Grade and cert number are verified before shipment."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "emoji": "🚚",
+            "title": "Insured Shipping",
+            "description": "All orders shipped with full insurance coverage. Your slabs are protected from purchase all the way to your door."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,249 @@
+<footer class="ipx-footer" role="contentinfo">
+  <div class="ipx-footer__top">
+    <div class="page-container ipx-footer__top-inner">
+
+      {%- comment -%} Brand column {%- endcomment -%}
+      <div class="ipx-footer__brand">
+        <a href="{{ routes.root_url }}" class="ipx-footer__logo" aria-label="ipx home">
+          <span class="ipx-logo">ipx</span>
+        </a>
+        <p class="ipx-footer__tagline">
+          Indonesia's trusted marketplace for authenticated graded slab cards.
+        </p>
+        <div class="ipx-footer__social">
+          <a href="https://instagram.com/ipx.cx" class="ipx-footer__social-link" aria-label="Instagram" id="footer-instagram" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://twitter.com/ipxcx" class="ipx-footer__social-link" aria-label="Twitter / X" id="footer-twitter" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://tiktok.com/@ipx.cx" class="ipx-footer__social-link" aria-label="TikTok" id="footer-tiktok" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.51a8.16 8.16 0 0 0 4.77 1.52V7.58a4.85 4.85 0 0 1-1-.89Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      {%- comment -%} Nav columns {%- endcomment -%}
+      <div class="ipx-footer__nav-groups">
+
+        <div class="ipx-footer__nav-col">
+          <h3 class="ipx-footer__nav-title">Marketplace</h3>
+          <ul class="ipx-footer__nav-list">
+            <li><a href="{{ routes.collections_url }}" id="footer-browse">Browse Market</a></li>
+            <li><a href="/collections/pokemon" id="footer-pokemon">Pokémon</a></li>
+            <li><a href="/collections/yugioh" id="footer-yugioh">Yu-Gi-Oh!</a></li>
+            <li><a href="/collections/one-piece" id="footer-onepiece">One Piece</a></li>
+            <li><a href="/collections/sports" id="footer-sports">Sports Cards</a></li>
+          </ul>
+        </div>
+
+        <div class="ipx-footer__nav-col">
+          <h3 class="ipx-footer__nav-title">Sell</h3>
+          <ul class="ipx-footer__nav-list">
+            <li><a href="/pages/sell" id="footer-sell">Start Selling</a></li>
+            <li><a href="/pages/how-it-works" id="footer-how">How It Works</a></li>
+            <li><a href="/pages/grading-guide" id="footer-grading">Grading Guide</a></li>
+            <li><a href="/pages/seller-faq" id="footer-seller-faq">Seller FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="ipx-footer__nav-col">
+          <h3 class="ipx-footer__nav-title">Support</h3>
+          <ul class="ipx-footer__nav-list">
+            <li><a href="/pages/about" id="footer-about">About ipx</a></li>
+            <li><a href="/pages/faq" id="footer-faq">FAQ</a></li>
+            <li><a href="/pages/contact" id="footer-contact">Contact Us</a></li>
+            <li><a href="/pages/authenticity" id="footer-authenticity">Authenticity Guarantee</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="ipx-footer__bottom">
+    <div class="page-container ipx-footer__bottom-inner">
+      <p class="ipx-footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} ipx.cx. All rights reserved.
+      </p>
+      <div class="ipx-footer__legal-links">
+        <a href="/policies/privacy-policy" id="footer-privacy">Privacy Policy</a>
+        <a href="/policies/terms-of-service" id="footer-terms">Terms of Service</a>
+        <a href="/policies/refund-policy" id="footer-refund">Refund Policy</a>
+      </div>
+      {%- if section.settings.show_payment_icons -%}
+        <div class="ipx-footer__payment">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+.ipx-footer {
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 4rem;
+}
+
+.ipx-footer__top {
+  padding: 3rem 0;
+}
+.ipx-footer__top-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .ipx-footer__top-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 4rem;
+  }
+}
+
+/* Brand */
+.ipx-footer__brand {
+  max-width: 320px;
+}
+.ipx-footer__logo { display: inline-block; margin-bottom: 1rem; text-decoration: none; }
+.ipx-footer__tagline {
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+.ipx-footer__social {
+  display: flex;
+  gap: 0.5rem;
+}
+.ipx-footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.5rem;
+  background: white;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
+  text-decoration: none;
+  transition: all 150ms ease-out;
+}
+.ipx-footer__social-link:hover {
+  background: #242424;
+  color: white;
+  border-color: #242424;
+  opacity: 1;
+}
+
+/* Nav groups */
+.ipx-footer__nav-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  flex: 1;
+}
+@media (min-width: 480px) {
+  .ipx-footer__nav-groups { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 768px) {
+  .ipx-footer__nav-groups { grid-template-columns: repeat(3, 1fr); }
+}
+
+.ipx-footer__nav-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #242424;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.ipx-footer__nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.ipx-footer__nav-list a {
+  font-size: 0.875rem;
+  color: #6b7280;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+.ipx-footer__nav-list a:hover { color: #242424; opacity: 1; }
+
+/* Bottom bar */
+.ipx-footer__bottom {
+  padding: 1.5rem 0;
+}
+.ipx-footer__bottom-inner {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .ipx-footer__bottom-inner {
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
+  }
+}
+.ipx-footer__copyright {
+  font-size: 0.8125rem;
+  color: #9ca3af;
+}
+.ipx-footer__legal-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ipx-footer__legal-links a {
+  font-size: 0.8125rem;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+.ipx-footer__legal-links a:hover { color: #374151; opacity: 1; }
+.ipx-footer__payment {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.payment-icon {
+  height: 24px;
+  width: auto;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu",
+      "default": "footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

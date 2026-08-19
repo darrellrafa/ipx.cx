@@ -1,0 +1,95 @@
+{%- comment -%}
+  Snippet: product-card-slab
+  Usage: {% render 'product-card-slab', product: product, index: forloop.index %}
+
+  Reads metafields:
+    product.metafields.slab.grading_company  → e.g. "PSA", "BGS", "CGC"
+    product.metafields.slab.grade            → e.g. "10", "9.5", "9"
+{%- endcomment -%}
+
+{%- liquid
+  assign grading_company = product.metafields.slab.grading_company.value | upcase
+  assign grade = product.metafields.slab.grade.value
+  assign badge_label = grading_company
+  if grade != blank
+    assign badge_label = grading_company | append: ' ' | append: grade
+  endif
+
+  # Determine badge color class
+  assign badge_class = 'badge-grade--sgc'
+  if grading_company == 'PSA'
+    if grade == '10'
+      assign badge_class = 'badge-grade--psa10'
+    else
+      assign badge_class = 'badge-grade--psa9'
+    endif
+  elsif grading_company == 'BGS' or grading_company == 'BCCG'
+    assign badge_class = 'badge-grade--bgs'
+  elsif grading_company == 'CGC'
+    assign badge_class = 'badge-grade--cgc'
+  elsif grading_company == 'ACE'
+    assign badge_class = 'badge-grade--ace'
+  endif
+-%}
+
+<a
+  href="{{ product.url }}"
+  class="card-slab"
+  id="product-card-{{ product.id }}-{{ index }}"
+  aria-label="{{ product.title }}"
+>
+  <div class="card-slab__image-wrap">
+    {%- if product.featured_image != blank -%}
+      {{
+        product.featured_image
+        | image_url: width: 400
+        | image_tag:
+          loading: 'lazy',
+          alt: product.featured_image.alt | default: product.title,
+          width: 200,
+          height: 200
+      }}
+    {%- else -%}
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:#f3f4f6;">🃏</div>
+    {%- endif -%}
+
+    {%- if badge_label != blank -%}
+      <div class="card-slab__badge">
+        <span class="badge-grade {{ badge_class }}">{{ badge_label }}</span>
+      </div>
+    {%- elsif product.available == false -%}
+      <div class="card-slab__badge">
+        <span class="badge-grade" style="background:#9ca3af;">Sold</span>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="card-slab__body">
+    <p class="card-slab__name">{{ product.title }}</p>
+    {%- if product.metafields.slab.card_set != blank -%}
+      <p class="card-slab__meta">{{ product.metafields.slab.card_set.value }}</p>
+    {%- endif -%}
+    <p class="card-slab__price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="card-slab__price--compare">{{ product.compare_at_price | money }}</span>
+        <span class="card-slab__price--sale">{{ product.price | money }}</span>
+      {%- else -%}
+        {{ product.price | money }}
+      {%- endif -%}
+    </p>
+  </div>
+</a>
+
+{% stylesheet %}
+.card-slab__price--compare {
+  text-decoration: line-through;
+  color: #9ca3af;
+  font-weight: 400;
+  font-size: 0.75rem;
+  margin-right: 4px;
+}
+.card-slab__price--sale {
+  color: #dc2626;
+  font-weight: 700;
+}
+{% endstylesheet %}

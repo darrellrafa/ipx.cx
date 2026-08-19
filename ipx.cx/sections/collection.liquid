@@ -1,0 +1,397 @@
+{%- comment -%}
+  Collection / Market Browse Page
+  Grid layout for browsing slab cards with filter sidebar
+{%- endcomment -%}
+
+{%- paginate collection.products by section.settings.products_per_page -%}
+
+<div class="collection-page" id="collection-page">
+
+  {%- comment -%} Page header {%- endcomment -%}
+  <div class="collection-page__header">
+    <div class="page-container collection-page__header-inner">
+      <div>
+        <h1 class="collection-page__title" id="collection-title">{{ collection.title }}</h1>
+        <p class="collection-page__count" id="collection-count">{{ collection.products_count }} slabs</p>
+      </div>
+      {%- if collection.description != blank -%}
+        <p class="collection-page__desc">{{ collection.description }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="page-container collection-page__body">
+
+    {%- comment -%} Filters sidebar {%- endcomment -%}
+    <aside class="collection-filters" id="collection-filters" aria-label="Product filters">
+      <h2 class="collection-filters__title">Filters</h2>
+
+      {%- for filter in collection.filters -%}
+        <details class="collection-filter-group" id="filter-group-{{ forloop.index }}" open>
+          <summary class="collection-filter-group__summary">
+            {{ filter.label }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+
+          <div class="collection-filter-group__options">
+            {%- if filter.type == 'price_range' -%}
+              <div class="filter-price-range" id="filter-price-range">
+                <label for="filter-price-min">From</label>
+                <input
+                  type="number"
+                  id="filter-price-min"
+                  name="{{ filter.min_value.param_name }}"
+                  value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"
+                  min="0"
+                  placeholder="0"
+                  class="filter-price-input"
+                >
+                <label for="filter-price-max">To</label>
+                <input
+                  type="number"
+                  id="filter-price-max"
+                  name="{{ filter.max_value.param_name }}"
+                  value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"
+                  min="0"
+                  placeholder="Any"
+                  class="filter-price-input"
+                >
+              </div>
+            {%- else -%}
+              {%- for value in filter.values -%}
+                <label class="filter-option" for="filter-{{ filter.param_name }}-{{ forloop.index }}">
+                  <input
+                    type="checkbox"
+                    id="filter-{{ filter.param_name }}-{{ forloop.index }}"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value }}"
+                    {% if value.active %}checked{% endif %}
+                    class="filter-option__checkbox"
+                  >
+                  <span class="filter-option__label">{{ value.label }}</span>
+                  <span class="filter-option__count">({{ value.count }})</span>
+                </label>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        </details>
+      {%- else -%}
+        {%- comment -%} Fallback static filters for slab cards {%- endcomment -%}
+        <details class="collection-filter-group" id="filter-game" open>
+          <summary class="collection-filter-group__summary">
+            Game
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="collection-filter-group__options">
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">Pokémon</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">Yu-Gi-Oh!</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">One Piece</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">Sports</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">Magic: The Gathering</span></label>
+          </div>
+        </details>
+        <details class="collection-filter-group" id="filter-grader" open>
+          <summary class="collection-filter-group__summary">
+            Grading Company
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="collection-filter-group__options">
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">PSA</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">BGS / BCCG</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">CGC</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">SGC</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="filter-option__label">ACE</span></label>
+          </div>
+        </details>
+        <details class="collection-filter-group" id="filter-grade">
+          <summary class="collection-filter-group__summary">
+            Grade
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="collection-filter-group__options">
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="badge-grade badge-grade--psa10">PSA 10</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="badge-grade badge-grade--psa9">PSA 9</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="badge-grade badge-grade--bgs">BGS 9.5</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="badge-grade badge-grade--bgs">BGS 9</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="badge-grade badge-grade--cgc">CGC 9.5</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-option__checkbox"><span class="badge-grade badge-grade--cgc">CGC 9</span></label>
+          </div>
+        </details>
+      {%- endfor -%}
+    </aside>
+
+    {%- comment -%} Product grid {%- endcomment -%}
+    <div class="collection-products" id="collection-products">
+
+      {%- comment -%} Sort bar {%- endcomment -%}
+      <div class="collection-sort-bar" id="collection-sort-bar">
+        <p class="collection-sort-bar__count">
+          {%- if paginate.pages > 1 -%}
+            Showing {{ paginate.current_offset | plus: 1 }}–{{ paginate.current_offset | plus: collection.products.size }} of {{ collection.products_count }} results
+          {%- else -%}
+            {{ collection.products_count }} results
+          {%- endif -%}
+        </p>
+        <div class="collection-sort-bar__sort">
+          <label for="collection-sort-select" class="visually-hidden">Sort by</label>
+          <select id="collection-sort-select" name="sort_by" class="collection-sort-select" onchange="window.location.href='?sort_by='+this.value">
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            <option value="manual" {% if sort_by == 'manual' %}selected{% endif %}>Featured</option>
+            <option value="price-ascending" {% if sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price-descending" {% if sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+            <option value="created-descending" {% if sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+            <option value="title-ascending" {% if sort_by == 'title-ascending' %}selected{% endif %}>Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <div class="grid-products" id="collection-products-grid">
+          {%- for product in collection.products -%}
+            {%- render 'product-card-slab', product: product, index: forloop.index -%}
+          {%- endfor -%}
+        </div>
+
+        {%- comment -%} Pagination {%- endcomment -%}
+        {%- if paginate.pages > 1 -%}
+          <nav class="collection-pagination" aria-label="Pagination" id="collection-pagination">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="btn btn-outline" id="pagination-prev">← Previous</a>
+            {%- endif -%}
+            <span class="collection-pagination__info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="btn btn-outline" id="pagination-next">Next →</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+
+      {%- else -%}
+        <div class="collection-empty" id="collection-empty">
+          <span class="collection-empty__icon">🔍</span>
+          <h2 class="collection-empty__title">No slabs found</h2>
+          <p class="collection-empty__desc">Try adjusting your filters or browse all available slabs.</p>
+          <a href="{{ routes.collections_url }}" class="btn btn-primary" id="collection-empty-browse">Browse All Slabs</a>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{%- endpaginate -%}
+
+{% stylesheet %}
+.collection-page__header {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1.5rem 0;
+}
+.collection-page__header-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.collection-page__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #242424;
+}
+.collection-page__count {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+.collection-page__desc {
+  font-size: 0.875rem;
+  color: #6b7280;
+  max-width: 400px;
+}
+
+.collection-page__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 1024px) {
+  .collection-page__body {
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+  }
+}
+
+/* Filters */
+.collection-filters {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .collection-filters {
+    display: block;
+    position: sticky;
+    top: 140px;
+  }
+}
+.collection-filters__title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #242424;
+  margin-bottom: 1rem;
+}
+.collection-filter-group {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 0;
+}
+.collection-filter-group__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.collection-filter-group__summary::-webkit-details-marker { display: none; }
+.collection-filter-group[open] .collection-filter-group__summary svg {
+  transform: rotate(180deg);
+}
+.collection-filter-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #374151;
+  cursor: pointer;
+}
+.filter-option__checkbox {
+  width: 15px;
+  height: 15px;
+  accent-color: #242424;
+  cursor: pointer;
+}
+.filter-option__count {
+  color: #9ca3af;
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+.filter-price-range {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+.filter-price-input {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.8125rem;
+  width: 100%;
+  outline: none;
+}
+.filter-price-input:focus { border-color: #242424; }
+
+/* Sort bar */
+.collection-sort-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+.collection-sort-bar__count {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+.collection-sort-select {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+}
+.collection-sort-select:focus { border-color: #242424; }
+
+/* Pagination */
+.collection-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+.collection-pagination__info {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* Empty state */
+.collection-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.collection-empty__icon { font-size: 3rem; }
+.collection-empty__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #242424;
+}
+.collection-empty__desc {
+  font-size: 0.9375rem;
+  color: #6b7280;
+  max-width: 320px;
+}
+
+/* Visually hidden utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection Page",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 12,
+      "max": 48,
+      "step": 6,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

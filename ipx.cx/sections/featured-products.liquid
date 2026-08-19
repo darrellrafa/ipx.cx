@@ -1,0 +1,145 @@
+{%- comment -%}
+  Featured Products Section
+  Horizontal scroll slab card grid from a selected collection
+{%- endcomment -%}
+
+{%- liquid
+  assign featured_collection = collections[section.settings.collection]
+  assign product_limit = section.settings.product_limit | default: 12
+-%}
+
+<section class="featured-products-section" id="featured-products-section">
+  <div class="page-container">
+
+    <div class="section-header">
+      <h2 class="section-header__title" id="featured-products-title">
+        {{ section.settings.title | default: 'Featured Slabs' }}
+      </h2>
+      {%- if featured_collection != blank -%}
+        <a
+          href="{{ featured_collection.url }}"
+          class="section-header__link"
+          id="featured-products-viewall"
+        >
+          See all →
+        </a>
+      {%- elsif section.settings.view_all_url != blank -%}
+        <a href="{{ section.settings.view_all_url }}" class="section-header__link" id="featured-products-viewall">
+          See all →
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="featured-products__grid" id="featured-products-grid">
+
+      {%- if featured_collection != blank and featured_collection.products_count > 0 -%}
+        {%- for product in featured_collection.products limit: product_limit -%}
+          {%- render 'product-card-slab', product: product, index: forloop.index -%}
+        {%- endfor -%}
+
+      {%- elsif section.blocks.size > 0 -%}
+        {%- comment -%} Fallback: manually selected products {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.product != blank -%}
+            {%- render 'product-card-slab', product: block.settings.product, index: forloop.index -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- comment -%} Placeholder skeletons when no products are set {%- endcomment -%}
+        {%- for i in (1..6) -%}
+          <div class="card-slab card-slab--skeleton" aria-hidden="true" id="skeleton-card-{{ i }}">
+            <div class="card-slab__image-wrap shimmer-box" style="border-radius: 0.75rem;"></div>
+            <div class="card-slab__body">
+              <div class="shimmer-box" style="height: 14px; width: 100%; margin-bottom: 4px;"></div>
+              <div class="shimmer-box" style="height: 12px; width: 60%;"></div>
+              <div class="shimmer-box" style="height: 14px; width: 40%; margin-top: 6px;"></div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</section>
+
+{% stylesheet %}
+.featured-products-section {
+  padding: 1.5rem 0 2rem;
+}
+.featured-products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 480px) {
+  .featured-products__grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 768px) {
+  .featured-products__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .featured-products__grid { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 1280px) {
+  .featured-products__grid { grid-template-columns: repeat(6, 1fr); }
+}
+.card-slab--skeleton {
+  pointer-events: none;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Featured Slabs"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection to feature"
+    },
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "View all URL (if no collection)"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Max products to show",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}
