@@ -9,7 +9,14 @@
       {%- for block in section.blocks -%}
         <div class="trust-item" id="trust-item-{{ forloop.index }}" {{ block.shopify_attributes }}>
           <div class="trust-item__icon">
-            {{ block.settings.emoji | default: '✅' }}
+            {%- assign title_down = block.settings.title | downcase -%}
+            {%- if title_down contains 'authentic' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            {%- elsif title_down contains 'shipping' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11h1"></path><path d="M15 18H9"></path><path d="M19 18h2a2 2 0 0 0 2-2v-3.6L19.5 9H14v9h1"></path><path d="M2 18h1"></path><circle cx="6.5" cy="18.5" r="2.5"></circle><circle cx="16.5" cy="18.5" r="2.5"></circle></svg>
+            {%- else -%}
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            {%- endif -%}
           </div>
           <div>
             <h3 class="trust-item__title">{{ block.settings.title }}</h3>
@@ -18,21 +25,27 @@
         </div>
       {%- else -%}
         <div class="trust-item" id="trust-item-authentic">
-          <div class="trust-item__icon">🔒</div>
+          <div class="trust-item__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </div>
           <div>
             <h3 class="trust-item__title">100% Authentic</h3>
             <p class="trust-item__desc">Every slab is verified for authenticity before listing. We only accept graded cards from PSA, BGS, CGC, SGC, and ACE.</p>
           </div>
         </div>
         <div class="trust-item" id="trust-item-graded">
-          <div class="trust-item__icon">⭐</div>
+          <div class="trust-item__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
           <div>
             <h3 class="trust-item__title">Graded & Verified</h3>
             <p class="trust-item__desc">All cards come in sealed slabs from recognized grading companies. Grade and cert number are verified before shipment.</p>
           </div>
         </div>
         <div class="trust-item" id="trust-item-shipping">
-          <div class="trust-item__icon">🚚</div>
+          <div class="trust-item__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11h1"></path><path d="M15 18H9"></path><path d="M19 18h2a2 2 0 0 0 2-2v-3.6L19.5 9H14v9h1"></path><path d="M2 18h1"></path><circle cx="6.5" cy="18.5" r="2.5"></circle><circle cx="16.5" cy="18.5" r="2.5"></circle></svg>
+          </div>
           <div>
             <h3 class="trust-item__title">Insured Shipping</h3>
             <p class="trust-item__desc">All orders shipped with full insurance coverage. Your slabs are protected from purchase all the way to your door.</p>

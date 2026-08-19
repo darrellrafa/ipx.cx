@@ -19,7 +19,7 @@
       {%- comment -%} Logo {%- endcomment -%}
       <div class="ipx-header__logo-wrap">
         <a href="{{ routes.root_url }}" class="ipx-header__logo" aria-label="ipx home">
-          <span class="ipx-logo">ipx</span>
+          <img src="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/IPX_ANIME_2_5ec7f7ca-bbcd-4bfb-a7ed-52a43228b061.png?v=1778561687" alt="IPX Logo" width="80" height="auto" class="ipx-logo-img">
         </a>
       </div>
 
@@ -49,13 +49,7 @@
 
       {%- comment -%} Desktop icon actions {%- endcomment -%}
       <div class="ipx-header__actions">
-        {%- if shop.customer_accounts_enabled -%}
-          <a href="{{ routes.account_url }}" class="ipx-header__icon-btn" aria-label="Account" id="account-btn">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 1.5c-4.97 0-9 2.015-9 4.5v.75h18v-.75c0-2.485-4.03-4.5-9-4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        {%- endif -%}
+
 
         <a href="{{ routes.cart_url }}" class="ipx-header__icon-btn ipx-header__cart-btn" aria-label="Cart" id="cart-btn">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -67,15 +61,7 @@
           {%- endif -%}
         </a>
 
-        {%- comment -%} Login / Register buttons (desktop) {%- endcomment -%}
-        <div class="ipx-header__auth">
-          {%- if customer -%}
-            <a href="{{ routes.account_url }}" class="btn btn-outline btn-sm" id="my-account-desktop-btn">My Account</a>
-          {%- else -%}
-            <a href="{{ routes.account_login_url }}" class="btn btn-outline btn-sm" id="login-btn">Log in</a>
-            <a href="{{ routes.account_register_url }}" class="btn btn-primary btn-sm" id="register-btn">Sign up</a>
-          {%- endif -%}
-        </div>
+
       </div>
 
       {%- comment -%} Mobile: search toggle & cart {%- endcomment -%}
@@ -116,14 +102,11 @@
       {%- for link in section.settings.category_menu.links -%}
         <a href="{{ link.url }}" class="ipx-category-nav__item" id="cat-nav-{{ forloop.index }}">{{ link.title }}</a>
       {%- else -%}
-        <a href="/collections/pokemon" class="ipx-category-nav__item" id="cat-nav-pokemon">Pokémon</a>
-        <a href="/collections/yugioh" class="ipx-category-nav__item" id="cat-nav-yugioh">Yu-Gi-Oh!</a>
-        <a href="/collections/one-piece" class="ipx-category-nav__item" id="cat-nav-onepiece">One Piece</a>
-        <a href="/collections/sports" class="ipx-category-nav__item" id="cat-nav-sports">Sports</a>
-        <a href="/collections/magic" class="ipx-category-nav__item" id="cat-nav-magic">Magic: The Gathering</a>
-        <a href="/collections/psa-10" class="ipx-category-nav__item" id="cat-nav-psa10">PSA 10</a>
-        <a href="/collections/bgs" class="ipx-category-nav__item" id="cat-nav-bgs">BGS</a>
-        <a href="/collections/cgc" class="ipx-category-nav__item" id="cat-nav-cgc">CGC</a>
+        <a href="/collections/tcg-pokemon-slabs" class="ipx-category-nav__item" id="cat-nav-slabs">TCG Pokemon Slabs</a>
+        <a href="/collections/tcg-pokemon" class="ipx-category-nav__item" id="cat-nav-pokemon">TCG Pokemon</a>
+        <a href="/collections/trading-card-game" class="ipx-category-nav__item" id="cat-nav-tcg">Trading Card Game</a>
+        <a href="/collections/tcg-pokemon-bundles-packs" class="ipx-category-nav__item" id="cat-nav-bundles">TCG Pokemon Bundles & Packs</a>
+        <a href="/collections/tcg-one-piece" class="ipx-category-nav__item" id="cat-nav-one-piece">TCG One Piece</a>
       {%- endfor -%}
     </div>
   </div>
@@ -137,14 +120,14 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: white;
+  background: #f9fafb;
   transition: box-shadow 150ms ease-out;
 }
 .ipx-header--scrolled {
   box-shadow: 0px 0px 8px 0px rgba(36,36,36,0.10);
 }
 .ipx-header__main {
-  background: white;
+  background: #f9fafb;
 }
 .ipx-header__inner {
   display: flex;
@@ -243,7 +226,7 @@
   transition: background-color 150ms ease-out, opacity 150ms ease-out;
   text-decoration: none;
 }
-.ipx-header__icon-btn:hover { background-color: #f9fafb; opacity: 1; }
+.ipx-header__icon-btn:hover { background-color: #e5e7eb; opacity: 1; }
 
 /* Mobile actions */
 .ipx-header__mobile-actions {
@@ -325,7 +308,7 @@
   font-weight: 600;
   color: #374151;
   white-space: nowrap;
-  background: #f9fafb;
+  background: white;
   border: 1px solid #e5e7eb;
   text-decoration: none;
   transition: all 150ms ease-out;

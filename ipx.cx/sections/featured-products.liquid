@@ -4,7 +4,11 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign featured_collection = collections[section.settings.collection]
+  assign collection_handle = section.settings.collection_handle | default: ''
+  assign featured_collection = blank
+  if collection_handle != blank
+    assign featured_collection = collections[collection_handle]
+  endif
   assign product_limit = section.settings.product_limit | default: 12
 -%}
 
@@ -71,22 +75,22 @@
 .featured-products__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 0.5rem;
 }
 @media (min-width: 480px) {
-  .featured-products__grid { grid-template-columns: repeat(3, 1fr); }
+  .featured-products__grid { grid-template-columns: repeat(3, 1fr); gap: 0.625rem; }
 }
 @media (min-width: 768px) {
   .featured-products__grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    gap: 0.75rem;
   }
 }
 @media (min-width: 1024px) {
-  .featured-products__grid { grid-template-columns: repeat(5, 1fr); }
+  .featured-products__grid { grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
 }
 @media (min-width: 1280px) {
-  .featured-products__grid { grid-template-columns: repeat(6, 1fr); }
+  .featured-products__grid { grid-template-columns: repeat(6, 1fr); gap: 0.75rem; }
 }
 .card-slab--skeleton {
   pointer-events: none;
@@ -104,9 +108,10 @@
       "default": "Featured Slabs"
     },
     {
-      "type": "collection",
-      "id": "collection",
-      "label": "Collection to feature"
+      "type": "text",
+      "id": "collection_handle",
+      "label": "Collection handle",
+      "info": "Enter the collection URL handle (e.g. slab-grading, sealed-box)"
     },
     {
       "type": "url",

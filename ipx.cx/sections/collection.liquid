@@ -10,9 +10,9 @@
   {%- comment -%} Page header {%- endcomment -%}
   <div class="collection-page__header">
     <div class="page-container collection-page__header-inner">
-      <div>
+      <div class="collection-page__header-text">
         <h1 class="collection-page__title" id="collection-title">{{ collection.title }}</h1>
-        <p class="collection-page__count" id="collection-count">{{ collection.products_count }} slabs</p>
+        <p class="collection-page__count" id="collection-count">{{ collection.products_count }} items</p>
       </div>
       {%- if collection.description != blank -%}
         <p class="collection-page__desc">{{ collection.description }}</p>
@@ -25,6 +25,7 @@
     {%- comment -%} Filters sidebar {%- endcomment -%}
     <aside class="collection-filters" id="collection-filters" aria-label="Product filters">
       <h2 class="collection-filters__title">Filters</h2>
+      <form id="CollectionFiltersForm" class="filter-form">
 
       {%- for filter in collection.filters -%}
         <details class="collection-filter-group" id="filter-group-{{ forloop.index }}" open>
@@ -120,6 +121,7 @@
           </div>
         </details>
       {%- endfor -%}
+      </form>
     </aside>
 
     {%- comment -%} Product grid {%- endcomment -%}
@@ -136,7 +138,7 @@
         </p>
         <div class="collection-sort-bar__sort">
           <label for="collection-sort-select" class="visually-hidden">Sort by</label>
-          <select id="collection-sort-select" name="sort_by" class="collection-sort-select" onchange="window.location.href='?sort_by='+this.value">
+          <select id="collection-sort-select" name="sort_by" class="collection-sort-select" form="CollectionFiltersForm">
             {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
             <option value="manual" {% if sort_by == 'manual' %}selected{% endif %}>Featured</option>
             <option value="price-ascending" {% if sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
@@ -148,7 +150,7 @@
       </div>
 
       {%- if collection.products.size > 0 -%}
-        <div class="grid-products" id="collection-products-grid">
+        <div class="collection-grid-products" id="collection-products-grid">
           {%- for product in collection.products -%}
             {%- render 'product-card-slab', product: product, index: forloop.index -%}
           {%- endfor -%}
@@ -182,32 +184,89 @@
 
 {%- endpaginate -%}
 
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var form = document.getElementById('CollectionFiltersForm');
+    var sortSelect = document.getElementById('collection-sort-select');
+    
+    if (form) {
+      form.addEventListener('change', function(e) {
+        // Debounce price input to avoid submitting while user is typing
+        if (e.target.type === 'number') {
+          return;
+        }
+        this.submit();
+      });
+      
+      // Submit form when pressing enter in price inputs
+      form.addEventListener('keydown', function(e) {
+        if (e.target.type === 'number' && e.key === 'Enter') {
+          e.preventDefault();
+          this.submit();
+        }
+      });
+      
+      // Make price inputs submit when they lose focus
+      var priceInputs = form.querySelectorAll('input[type="number"]');
+      priceInputs.forEach(function(input) {
+        input.addEventListener('blur', function() {
+          if (this.value !== this.defaultValue) {
+            form.submit();
+          }
+        });
+      });
+    }
+    
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function() {
+        if (form) {
+          form.submit();
+        } else {
+          window.location.href = '?sort_by=' + this.value;
+        }
+      });
+    }
+  });
+</script>
+
 {% stylesheet %}
 .collection-page__header {
-  background: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 1.5rem 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 3rem 0;
 }
 .collection-page__header-inner {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 1rem;
 }
+@media (min-width: 768px) {
+  .collection-page__header-inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
 .collection-page__title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #242424;
+  font-size: var(--text-4xl);
+  font-weight: var(--font-extrabold);
+  color: var(--color-foreground);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 .collection-page__count {
-  font-size: 0.875rem;
-  color: #6b7280;
-  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-foreground-muted);
+  margin-top: 0.5rem;
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .collection-page__desc {
-  font-size: 0.875rem;
-  color: #6b7280;
-  max-width: 400px;
+  font-size: var(--text-base);
+  color: var(--color-foreground-muted);
+  max-width: 500px;
+  line-height: 1.5;
 }
 
 .collection-page__body {
@@ -271,16 +330,23 @@
 .filter-option {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-  color: #374151;
+  gap: 0.625rem;
+  font-size: var(--text-sm);
+  color: var(--color-foreground);
   cursor: pointer;
+  padding: 0.25rem 0;
+  transition: color var(--transition-fast);
+}
+.filter-option:hover {
+  color: var(--color-accent-hover);
 }
 .filter-option__checkbox {
-  width: 15px;
-  height: 15px;
-  accent-color: #242424;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--color-accent);
   cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
 }
 .filter-option__count {
   color: #9ca3af;
@@ -319,16 +385,22 @@
   color: #6b7280;
 }
 .collection-sort-select {
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  padding: 0.375rem 0.75rem;
-  font-size: 0.875rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  font-size: var(--text-sm);
   font-family: inherit;
-  color: #374151;
+  font-weight: var(--font-medium);
+  color: var(--color-foreground);
   cursor: pointer;
   outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
 }
-.collection-sort-select:focus { border-color: #242424; }
+.collection-sort-select:focus { border-color: var(--color-accent); }
 
 /* Pagination */
 .collection-pagination {
@@ -336,13 +408,32 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #e5e7eb;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
 }
 .collection-pagination__info {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-foreground-muted);
+}
+/* Grid layout inside collection page */
+.collection-grid-products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+@media (min-width: 480px) {
+  .collection-grid-products { grid-template-columns: repeat(3, 1fr); gap: 0.625rem; }
+}
+@media (min-width: 768px) {
+  .collection-grid-products { grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+}
+@media (min-width: 1024px) {
+  .collection-grid-products { grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+}
+@media (min-width: 1280px) {
+  .collection-grid-products { grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
 }
 
 /* Empty state */

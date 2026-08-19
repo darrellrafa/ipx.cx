@@ -1,37 +1,372 @@
-{% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
+{%- comment -%}
+  Cart Page Section
+  Premium layout for the shopping cart.
+{%- endcomment -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
-{% endcomment %}
+<div class="cart-section" id="cart-section">
+  <div class="page-container">
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty">
+        <div class="cart-empty__icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 3h1.28c.79 0 1.42.62 1.49 1.41l.91 9.95c.11 1.26 1.17 2.23 2.44 2.23h8.07c1.14 0 2.13-.79 2.38-1.9l1.36-6.03c.28-1.26-.68-2.46-1.97-2.46H6.08" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.55 21a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm7.3 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h1 class="cart-empty__title">Your cart is empty</h1>
+        <p class="cart-empty__desc">Looks like you haven't added any slabs to your cart yet.</p>
+        <a href="{{ routes.collections_url }}" class="btn btn-primary cart-empty__btn">Browse Market</a>
+      </div>
+    {%- else -%}
+      <div class="cart-header">
+        <h1 class="cart-header__title">Your Cart</h1>
+        <a href="{{ routes.collections_url }}" class="cart-header__link">Continue Shopping →</a>
+      </div>
 
-<h1>{{ 'cart.title' | t }}</h1>
+      <form action="{{ routes.cart_url }}" method="post" novalidate id="CartForm" class="cart-layout">
+        
+        <div class="cart-items-wrapper">
+          <div class="cart-items">
+            {%- for item in cart.items -%}
+              <div class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
+                <a href="{{ item.url }}" class="cart-item__image-link" tabindex="-1" aria-hidden="true">
+                  {%- if item.image -%}
+                    {%- assign item_alt = item.image.alt | default: item.title | escape -%}
+                    {{
+                      item.image
+                      | image_url: width: 200
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: item_alt,
+                        class: 'cart-item__image'
+                    }}
+                  {%- else -%}
+                    <div class="cart-item__image-placeholder">
+                      {{ item.product.title | slice: 0, 1 | upcase }}
+                    </div>
+                  {%- endif -%}
+                </a>
 
-<form action="{{ routes.cart_url }}" method="post">
-  <table>
-    {% for item in cart.items %}
-      <tr>
-        <td>
-          {% render 'image', image: item.image, url: item.url %}
-        </td>
-        <td>
-          <p>{{ item.product.title }}</p>
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
-        <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}">
-        </td>
-      </tr>
-    {% endfor %}
-  </table>
+                <div class="cart-item__info">
+                  <div class="cart-item__info-top">
+                    <a href="{{ item.url }}" class="cart-item__name">{{ item.product.title | escape }}</a>
+                    <p class="cart-item__price">{{ item.original_line_price | money }}</p>
+                  </div>
+                  
+                  {%- if item.product.has_only_default_variant == false -%}
+                    <p class="cart-item__variant">{{ item.variant.title }}</p>
+                  {%- endif -%}
 
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-</form>
+                  <div class="cart-item__info-bottom">
+                    <div class="cart-quantity-selector">
+                      <label for="Updates-{{ item.index | plus: 1 }}" class="visually-hidden">Quantity for {{ item.product.title }}</label>
+                      <input
+                        type="number"
+                        name="updates[]"
+                        value="{{ item.quantity }}"
+                        min="0"
+                        id="Updates-{{ item.index | plus: 1 }}"
+                        class="cart-quantity-input"
+                        data-index="{{ item.index | plus: 1 }}"
+                      >
+                    </div>
+                    <a href="{{ item.url_to_remove }}" class="cart-item__remove" aria-label="Remove {{ item.title }}">
+                      Remove
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-summary__inner">
+            <h2 class="cart-summary__title">Order Summary</h2>
+            
+            <div class="cart-summary__row cart-summary__subtotal">
+              <span>Subtotal</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            
+            <p class="cart-summary__taxes">
+              Taxes and shipping calculated at checkout.
+            </p>
+
+            <button type="submit" name="checkout" class="btn btn-primary btn-block cart-checkout-btn" form="CartForm">
+              Check out
+            </button>
+            <button type="submit" name="update" class="btn btn-outline btn-block cart-update-btn" form="CartForm">
+              Update Cart
+            </button>
+          </div>
+        </div>
+
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  // Auto-update cart when quantity input changes (if user presses enter or leaves focus)
+  document.addEventListener('DOMContentLoaded', function() {
+    var qtyInputs = document.querySelectorAll('.cart-quantity-input');
+    var cartForm = document.getElementById('CartForm');
+    
+    qtyInputs.forEach(function(input) {
+      input.addEventListener('change', function() {
+        cartForm.submit();
+      });
+    });
+  });
+</script>
+
+{% stylesheet %}
+.cart-section {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+/* Empty State */
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+.cart-empty__icon {
+  color: var(--color-foreground-muted);
+  margin-bottom: 1.5rem;
+}
+.cart-empty__title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-extrabold);
+  color: var(--color-foreground);
+  margin-bottom: 0.5rem;
+}
+.cart-empty__desc {
+  font-size: var(--text-base);
+  color: var(--color-foreground-muted);
+  margin-bottom: 2rem;
+}
+.cart-empty__btn {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+/* Filled State */
+.cart-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.cart-header__title {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-extrabold);
+  color: var(--color-foreground);
+  line-height: 1;
+}
+.cart-header__link {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-accent);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: opacity var(--transition-fast);
+}
+.cart-header__link:hover { opacity: 0.8; }
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .cart-layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Items */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.cart-item {
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.cart-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.cart-item__image-link {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+@media (min-width: 640px) {
+  .cart-item__image-link {
+    width: 120px;
+    height: 120px;
+  }
+}
+.cart-item__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cart-item__image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: var(--font-bold);
+  color: var(--color-foreground-subtle);
+}
+
+.cart-item__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cart-item__info-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cart-item__name {
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  color: var(--color-foreground);
+  text-decoration: none;
+  line-height: 1.3;
+}
+.cart-item__name:hover { color: var(--color-accent); }
+.cart-item__price {
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  color: var(--color-foreground);
+  white-space: nowrap;
+}
+.cart-item__variant {
+  font-size: var(--text-sm);
+  color: var(--color-foreground-muted);
+  margin-top: 0.25rem;
+}
+
+.cart-item__info-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+.cart-quantity-selector {
+  display: flex;
+  align-items: center;
+}
+.cart-quantity-input {
+  width: 60px;
+  height: 36px;
+  padding: 0 0.5rem;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-weight: var(--font-medium);
+  font-size: var(--text-sm);
+  color: var(--color-foreground);
+  outline: none;
+  -moz-appearance: textfield;
+}
+.cart-quantity-input:focus { border-color: var(--color-accent); }
+
+.cart-item__remove {
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  color: var(--color-foreground-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.cart-item__remove:hover { color: var(--color-error, #ef4444); }
+
+/* Summary */
+.cart-summary__inner {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  position: sticky;
+  top: 100px;
+}
+.cart-summary__title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-foreground);
+  margin-bottom: 1.5rem;
+}
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-base);
+  margin-bottom: 1rem;
+}
+.cart-summary__subtotal {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-foreground);
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+.cart-summary__taxes {
+  font-size: var(--text-sm);
+  color: var(--color-foreground-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+.cart-checkout-btn {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  font-size: var(--text-base);
+}
+.cart-update-btn {
+  padding: 1rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.cart",
+  "name": "Cart Page",
   "settings": []
 }
 {% endschema %}

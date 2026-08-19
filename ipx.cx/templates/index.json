@@ -3,7 +3,7 @@
     "hero-banner": {
       "type": "hero-banner",
       "settings": {
-        "badge_text": "🇮🇩 Indonesia's #1 Slab Marketplace",
+        "badge_text": "Indonesia's #1 Slab Marketplace",
         "cta_primary_label": "Browse Market",
         "cta_secondary_label": "Start Selling"
       }
@@ -14,54 +14,35 @@
         "title": "Browse by Category"
       },
       "blocks": {
+        "slabs": {
+          "type": "category",
+          "settings": { "label": "Pokemon Slabs", "url": "/collections/tcg-pokemon-slabs" }
+        },
+        "bundles": {
+          "type": "category",
+          "settings": { "label": "Bundles & Packs", "url": "/collections/tcg-pokemon-bundles-packs" }
+        },
         "pokemon": {
           "type": "category",
-          "settings": { "label": "Pokémon", "emoji": "🎴", "url": "/collections/pokemon" }
+          "settings": { "label": "TCG Pokemon", "url": "/collections/tcg-pokemon" }
         },
-        "yugioh": {
+        "one-piece": {
           "type": "category",
-          "settings": { "label": "Yu-Gi-Oh!", "emoji": "⚔️", "url": "/collections/yugioh" }
+          "settings": { "label": "One Piece", "url": "/collections/tcg-one-piece" }
         },
-        "onepiece": {
+        "trading-cards": {
           "type": "category",
-          "settings": { "label": "One Piece", "emoji": "🏴‍☠️", "url": "/collections/one-piece" }
-        },
-        "sports": {
-          "type": "category",
-          "settings": { "label": "Sports", "emoji": "⚽", "url": "/collections/sports" }
-        },
-        "magic": {
-          "type": "category",
-          "settings": { "label": "Magic: TG", "emoji": "✨", "url": "/collections/magic" }
-        },
-        "psa10": {
-          "type": "category",
-          "settings": { "label": "PSA 10", "emoji": "🟢", "url": "/collections/psa-10" }
-        },
-        "psa9": {
-          "type": "category",
-          "settings": { "label": "PSA 9", "emoji": "🔵", "url": "/collections/psa-9" }
-        },
-        "bgs": {
-          "type": "category",
-          "settings": { "label": "BGS 9.5", "emoji": "🟣", "url": "/collections/bgs" }
-        },
-        "cgc": {
-          "type": "category",
-          "settings": { "label": "CGC", "emoji": "🔴", "url": "/collections/cgc" }
-        },
-        "sgc": {
-          "type": "category",
-          "settings": { "label": "SGC", "emoji": "⚫", "url": "/collections/sgc" }
+          "settings": { "label": "Trading Cards", "url": "/collections/trading-card-game" }
         }
       },
-      "blocks_order": ["pokemon","yugioh","onepiece","sports","magic","psa10","psa9","bgs","cgc","sgc"]
+      "blocks_order": ["slabs", "bundles", "pokemon", "one-piece", "trading-cards"]
     },
-    "featured-pokemon": {
+    "featured-slab": {
       "type": "featured-products",
       "settings": {
-        "title": "Pokémon Slabs",
-        "view_all_url": "/collections/pokemon",
+        "title": "TCG Pokemon Slabs",
+        "collection_handle": "tcg-pokemon-slabs",
+        "view_all_url": "/collections/tcg-pokemon-slabs",
         "product_limit": 12
       }
     },
@@ -99,8 +80,9 @@
     "featured-new": {
       "type": "featured-products",
       "settings": {
-        "title": "Newly Listed",
-        "view_all_url": "/collections/all",
+        "title": "TCG Pokemon Bundles & Packs",
+        "collection_handle": "tcg-pokemon-bundles-packs",
+        "view_all_url": "/collections/tcg-pokemon-bundles-packs",
         "product_limit": 12
       }
     }
@@ -108,7 +90,7 @@
   "order": [
     "hero-banner",
     "category-grid",
-    "featured-pokemon",
+    "featured-slab",
     "trust-banner",
     "featured-new"
   ]
