@@ -8,18 +8,17 @@
     {%- if cart.item_count == 0 -%}
       <div class="cart-empty">
         <div class="cart-empty__icon">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 3h1.28c.79 0 1.42.62 1.49 1.41l.91 9.95c.11 1.26 1.17 2.23 2.44 2.23h8.07c1.14 0 2.13-.79 2.38-1.9l1.36-6.03c.28-1.26-.68-2.46-1.97-2.46H6.08" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9.55 21a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm7.3 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
         </div>
-        <h1 class="cart-empty__title">Your cart is empty</h1>
-        <p class="cart-empty__desc">Looks like you haven't added any slabs to your cart yet.</p>
+        <h1 class="cart-empty__title">Your wishlist is empty</h1>
+        <p class="cart-empty__desc">Looks like you haven't added any slabs to your wishlist yet.</p>
         <a href="{{ routes.collections_url }}" class="btn btn-primary cart-empty__btn">Browse Market</a>
       </div>
     {%- else -%}
       <div class="cart-header">
-        <h1 class="cart-header__title">Your Cart</h1>
+        <h1 class="cart-header__title">Your Wishlist</h1>
         <a href="{{ routes.collections_url }}" class="cart-header__link">Continue Shopping →</a>
       </div>
 
@@ -93,7 +92,7 @@
               Taxes and shipping calculated at checkout.
             </p>
 
-            <button type="submit" name="checkout" class="btn btn-primary btn-block cart-checkout-btn" form="CartForm">
+            <button type="submit" name="checkout" class="btn btn-primary btn-block cart-checkout-btn" form="CartForm" style="display: none;">
               Check out
             </button>
             <button type="submit" name="update" class="btn btn-outline btn-block cart-update-btn" form="CartForm">

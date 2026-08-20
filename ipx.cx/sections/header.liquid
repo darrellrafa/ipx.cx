@@ -50,19 +50,14 @@
 
       {%- comment -%} Desktop icon actions {%- endcomment -%}
       <div class="ipx-header__actions">
-
-
-        <a href="{{ routes.cart_url }}" class="ipx-header__icon-btn ipx-header__cart-btn" aria-label="Cart" id="cart-btn">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 3h1.28c.79 0 1.42.62 1.49 1.41l.91 9.95c.11 1.26 1.17 2.23 2.44 2.23h8.07c1.14 0 2.13-.79 2.38-1.9l1.36-6.03c.28-1.26-.68-2.46-1.97-2.46H6.08" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9.55 21a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm7.3 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+        <a href="{{ routes.cart_url }}" class="ipx-header__icon-btn ipx-header__wishlist-btn" aria-label="Wishlist" id="wishlist-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
           {%- if cart.item_count > 0 -%}
-            <span class="ipx-cart-badge ipx-cart-count" aria-label="{{ cart.item_count }} items in cart">{{ cart.item_count }}</span>
+            <span class="ipx-cart-badge ipx-wishlist-count">{{ cart.item_count }}</span>
           {%- endif -%}
         </a>
-
-
       </div>
 
       {%- comment -%} Mobile: search toggle & cart {%- endcomment -%}
@@ -72,13 +67,12 @@
             <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75a8.75 8.75 0 1 0 0 17.5 8.75 8.75 0 0 0 0-17.5M1.25 11.5c0-5.66 4.59-10.25 10.25-10.25S21.75 5.84 21.75 11.5 17.16 21.75 11.5 21.75 1.25 17.16 1.25 11.5m18.22 7.97a.75.75 0 0 1 1.06 0l2 2a.75.75 0 1 1-1.06 1.06l-2-2a.75.75 0 0 1 0-1.06" fill="currentColor"/>
           </svg>
         </button>
-        <a href="{{ routes.cart_url }}" class="ipx-header__icon-btn" aria-label="Cart" id="mobile-cart-icon-btn">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 3h1.28c.79 0 1.42.62 1.49 1.41l.91 9.95c.11 1.26 1.17 2.23 2.44 2.23h8.07c1.14 0 2.13-.79 2.38-1.9l1.36-6.03c.28-1.26-.68-2.46-1.97-2.46H6.08" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9.55 21a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm7.3 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+        <a href="{{ routes.cart_url }}" class="ipx-header__icon-btn" aria-label="Wishlist" id="mobile-wishlist-icon-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
           {%- if cart.item_count > 0 -%}
-            <span class="ipx-cart-badge ipx-cart-count">{{ cart.item_count }}</span>
+            <span class="ipx-cart-badge ipx-wishlist-count">{{ cart.item_count }}</span>
           {%- endif -%}
         </a>
       </div>
@@ -163,10 +157,16 @@
 .ipx-header__search {
   display: none;
   flex: 1;
-  max-width: 480px;
+}
+.ipx-header__search .input-search {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+.ipx-header__search .input-search:focus-within {
+  border-color: #d1d5db;
 }
 @media (min-width: 1024px) {
-  .ipx-header__search { display: flex; }
+  .ipx-header__search { display: flex; margin: 0 2rem; }
 }
 
 /* Nav */
@@ -178,8 +178,6 @@
 @media (min-width: 1024px) {
   .ipx-header__nav { 
     display: flex;
-    justify-content: center;
-    flex: 1;
   }
 }
 .ipx-header__nav-link {

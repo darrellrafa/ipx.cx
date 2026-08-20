@@ -15,6 +15,14 @@
     assign badge_label = grading_company | append: ' ' | append: grade
   endif
 
+  assign item_in_cart = false
+  for item in cart.items
+    if item.product_id == product.id
+      assign item_in_cart = true
+      break
+    endif
+  endfor
+
   # Determine badge color class
   assign badge_class = 'badge-grade--sgc'
   if grading_company == 'PSA'
@@ -64,6 +72,16 @@
         <span class="badge-grade" style="background:#9ca3af;">Sold</span>
       </div>
     {%- endif -%}
+    
+    <button
+      class="js-wishlist-toggle product-card__wishlist-btn {% if item_in_cart %}is-active{% endif %}"
+      data-variant-id="{{ product.variants.first.id }}"
+      aria-label="Toggle Wishlist"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    </button>
   </div>
 
   <div class="card-slab__body">
@@ -93,5 +111,32 @@
 .card-slab__price--sale {
   color: #dc2626;
   font-weight: 700;
+}
+.product-card__wishlist-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+.product-card__wishlist-btn:hover {
+  transform: scale(1.1);
+  color: #ef4444;
+}
+.product-card__wishlist-btn.is-active {
+  color: #ef4444;
+}
+.product-card__wishlist-btn.is-active svg {
+  fill: #ef4444;
 }
 {% endstylesheet %}
