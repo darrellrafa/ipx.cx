@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-sell",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

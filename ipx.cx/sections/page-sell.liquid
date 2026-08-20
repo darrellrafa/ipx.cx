@@ -1,0 +1,281 @@
+{%- comment -%}
+  Sell Page Section
+  A custom layout for the "Sell on IPX" page.
+{%- endcomment -%}
+
+<div class="sell-page">
+  {%- comment -%} Hero Section {%- endcomment -%}
+  <div class="sell-hero">
+    <div class="page-container sell-hero__inner">
+      <div class="sell-hero__content">
+        <h1 class="sell-hero__title">Turn Your Collection Into Cash</h1>
+        <p class="sell-hero__desc">
+          Sell your authenticated slabs to thousands of active collectors on IPX. Lowest fees, secure transactions, and instant payouts.
+        </p>
+        <a href="/pages/contact" class="btn btn-primary sell-hero__btn">Start Selling Now</a>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} How It Works Section {%- endcomment -%}
+  <div class="sell-steps-section">
+    <div class="page-container">
+      <div class="sell-section-header">
+        <h2 class="sell-section-title">How It Works</h2>
+        <p class="sell-section-desc">Selling on IPX is fast, transparent, and built for serious collectors.</p>
+      </div>
+
+      <div class="sell-steps-grid">
+        <div class="sell-step">
+          <div class="sell-step__number">1</div>
+          <h3 class="sell-step__title">Submit Your Slabs</h3>
+          <p class="sell-step__desc">List your authenticated slabs (PSA, BGS, CGC, etc.) on our marketplace using our streamlined seller tool.</p>
+        </div>
+        
+        <div class="sell-step">
+          <div class="sell-step__number">2</div>
+          <h3 class="sell-step__title">Get Matched with Buyers</h3>
+          <p class="sell-step__desc">Your cards are instantly showcased to our massive network of eager buyers and collectors.</p>
+        </div>
+        
+        <div class="sell-step">
+          <div class="sell-step__number">3</div>
+          <h3 class="sell-step__title">Get Paid Securely</h3>
+          <p class="sell-step__desc">Once the transaction is complete, receive your funds securely with our industry-leading payout speeds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Benefits Section {%- endcomment -%}
+  <div class="sell-benefits-section">
+    <div class="page-container">
+      <div class="sell-benefits-grid">
+        <div class="sell-benefit">
+          <svg class="sell-benefit__icon" width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h4 class="sell-benefit__title">Industry Low Fees</h4>
+          <p class="sell-benefit__desc">Keep more of what you earn with competitive selling fees designed for high-volume sellers.</p>
+        </div>
+        
+        <div class="sell-benefit">
+          <svg class="sell-benefit__icon" width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h4 class="sell-benefit__title">Trusted & Secure</h4>
+          <p class="sell-benefit__desc">Our platform ensures all transactions are 100% secure, protecting both buyers and sellers.</p>
+        </div>
+        
+        <div class="sell-benefit">
+          <svg class="sell-benefit__icon" width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h4 class="sell-benefit__title">Lightning Fast Payouts</h4>
+          <p class="sell-benefit__desc">Access your funds quickly and easily as soon as the sale is finalized.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} CTA Bottom {%- endcomment -%}
+  <div class="sell-cta-section">
+    <div class="page-container">
+      <div class="sell-cta-box">
+        <h2 class="sell-cta-box__title">Ready to cash out?</h2>
+        <p class="sell-cta-box__desc">Join thousands of sellers who trust IPX for their high-end trading card transactions.</p>
+        <div class="sell-cta-box__actions">
+          <a href="/pages/contact" class="btn btn-primary">Start Selling Now</a>
+          <a href="/pages/seller-faq" class="btn btn-outline" style="background: white;">Read Seller FAQ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+/* Sell Hero */
+.sell-hero {
+  background-color: var(--color-surface, #f9fafb);
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  padding: 5rem 0;
+  text-align: center;
+}
+.sell-hero__content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.sell-hero__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: var(--color-foreground, #242424);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+.sell-hero__desc {
+  font-size: 1.125rem;
+  color: var(--color-foreground-muted, #6b7280);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+.sell-hero__btn {
+  font-size: 1.125rem;
+  padding: 0.875rem 2rem;
+}
+
+/* Sell Steps */
+.sell-steps-section {
+  padding: 5rem 0;
+  background-color: white;
+}
+.sell-section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+.sell-section-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #242424;
+  margin-bottom: 1rem;
+}
+.sell-section-desc {
+  font-size: 1.125rem;
+  color: #6b7280;
+}
+.sell-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+@media (min-width: 768px) {
+  .sell-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+.sell-step {
+  text-align: center;
+  padding: 2rem;
+  background: #f9fafb;
+  border-radius: 1rem;
+  border: 1px solid #f3f4f6;
+  transition: transform 150ms ease;
+}
+.sell-step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+.sell-step__number {
+  width: 3rem;
+  height: 3rem;
+  background: #242424;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 auto 1.5rem;
+}
+.sell-step__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #242424;
+  margin-bottom: 0.75rem;
+}
+.sell-step__desc {
+  font-size: 0.9375rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* Benefits Section */
+.sell-benefits-section {
+  padding: 4rem 0;
+  background-color: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+.sell-benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 768px) {
+  .sell-benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+.sell-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.sell-benefit__icon {
+  color: #242424;
+  margin-bottom: 1rem;
+}
+.sell-benefit__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #242424;
+  margin-bottom: 0.5rem;
+}
+.sell-benefit__desc {
+  font-size: 0.9375rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* CTA Bottom */
+.sell-cta-section {
+  padding: 5rem 0;
+  background-color: white;
+}
+.sell-cta-box {
+  background-color: #242424;
+  border-radius: 1.5rem;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: white;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+.sell-cta-box__title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.sell-cta-box__desc {
+  font-size: 1.125rem;
+  color: #9ca3af;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.sell-cta-box__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 480px) {
+  .sell-cta-box__actions {
+    flex-direction: row;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Sell Page",
+  "settings": []
+}
+{% endschema %}
