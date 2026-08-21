@@ -51,6 +51,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Handle remove from wishlist page
+  document.addEventListener('click', function(e) {
+    const removeBtn = e.target.closest('.js-wishlist-remove');
+    if (!removeBtn) return;
+    
+    e.preventDefault();
+    const variantId = removeBtn.dataset.variantId;
+    if (!variantId) return;
+
+    removeBtn.style.pointerEvents = 'none';
+    removeBtn.style.opacity = '0.5';
+
+    fetch(window.Shopify.routes.root + 'cart/change.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: variantId, quantity: 0 })
+    })
+    .then(() => {
+      window.location.reload();
+    })
+    .catch(() => {
+      removeBtn.style.pointerEvents = 'auto';
+      removeBtn.style.opacity = '1';
+    });
+  });
+
   function updateHeaderBadge(count) {
     const badgeSelectors = document.querySelectorAll('.ipx-wishlist-count');
     badgeSelectors.forEach(badge => {

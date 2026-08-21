@@ -169,12 +169,12 @@
           {%- endif -%}
         {%- endfor -%}
 
-        <div class="product-info__actions" style="display: flex; gap: 1rem; width: 100%;">
+        <div class="product-info__actions" style="display: flex; align-items: center; gap: 1rem; width: 100%;">
           <button
             type="button"
-            class="btn btn-outline js-wishlist-toggle {% if item_in_cart %}is-active{% endif %}"
+            class="js-wishlist-toggle {% if item_in_cart %}is-active{% endif %}"
             data-variant-id="{{ current_variant.id }}"
-            style="width: 54px; height: 54px; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-color: #e5e7eb; border-radius: 0.5rem; transition: all 0.2s; color: #9ca3af;"
+            style="width: 40px; height: 40px; min-width: 40px; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid #e5e7eb; border-radius: 50%; background: transparent; cursor: pointer; transition: all 0.2s; color: #9ca3af;"
             aria-label="Toggle Wishlist"
             {% unless current_variant.available %}disabled{% endunless %}
           >
@@ -205,9 +205,18 @@
       {%- endform -%}
       {%- comment -%} Trust signals {%- endcomment -%}
       <div class="product-info__trust" id="product-trust">
-        <span>🔒 Authenticity Guaranteed</span>
-        <span>📦 Insured Shipping</span>
-        <span>↩️ Buyer Protection</span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-2 7-2 2.67 0 4.74.83 6.67 1.8.6.3 1 .9 1 1.5z"/><path d="m9 12 2 2 4-4"/></svg>
+          Authenticity Guaranteed
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          Insured Shipping
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Buyer Protection
+        </span>
       </div>
 
       {%- comment -%} Description {%- endcomment -%}
