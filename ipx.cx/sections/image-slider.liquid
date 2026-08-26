@@ -1,0 +1,315 @@
+{%- comment -%}
+  Image Slider / Card Poster Section
+{%- endcomment -%}
+
+<div class="image-slider-section page-container" id="image-slider-{{ section.id }}">
+  <div class="image-slider__wrapper">
+    <div class="image-slider__track" id="slider-track-{{ section.id }}">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="image-slider__slide" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="image-slider__link">
+            {%- endif -%}
+              
+              {%- if block.settings.image != blank -%}
+                <picture>
+                  {%- if block.settings.image_mobile != blank -%}
+                    <source media="(max-width: 767px)" srcset="{{ block.settings.image_mobile | image_url: width: 800 }}">
+                  {%- endif -%}
+                  <img 
+                    src="{{ block.settings.image | image_url: width: 2400 }}" 
+                    alt="{{ block.settings.image.alt | default: shop.name | escape }}"
+                    class="image-slider__img"
+                    loading="lazy"
+                  >
+                </picture>
+              {%- else -%}
+                {%- if forloop.index == 1 -%}
+                  <a href="/collections/tcg-pokemon-bundles-packs" class="image-slider__link">
+                    <picture>
+                      <source media="(max-width: 767px)" srcset="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/Mobile-slider.avif?v=1787306831">
+                      <img src="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/Web-slider.avif?v=1787306848" alt="Card Poster Preview 1" class="image-slider__img" loading="lazy">
+                    </picture>
+                  </a>
+                {%- elsif forloop.index == 2 -%}
+                  <picture>
+                    <source media="(max-width: 767px)" srcset="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/contoh-mobile.webp?v=1787296104">
+                    <img src="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/contoh.webp?v=1787291083" alt="Card Poster Preview 2" class="image-slider__img" loading="lazy">
+                  </picture>
+                {%- else -%}
+                  <div class="image-slider__placeholder">
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+
+            {%- if block.settings.link != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Fallback slide if no blocks exist yet {%- endcomment -%}
+        <div class="image-slider__slide">
+          <a href="/collections/tcg-pokemon-bundles-packs" class="image-slider__link">
+            <picture>
+              <source media="(max-width: 767px)" srcset="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/Mobile-slider.avif?v=1787306831">
+              <img 
+                src="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/Web-slider.avif?v=1787306848" 
+                alt="Card Poster Preview 1"
+                class="image-slider__img"
+                loading="lazy"
+              >
+            </picture>
+          </a>
+        </div>
+        <div class="image-slider__slide">
+          <picture>
+            <source media="(max-width: 767px)" srcset="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/contoh-mobile.webp?v=1787296104">
+            <img 
+              src="https://cdn.shopify.com/s/files/1/0711/5679/3404/files/contoh.webp?v=1787291083" 
+              alt="Card Poster Preview 2"
+              class="image-slider__img"
+              loading="lazy"
+            >
+          </picture>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- assign slide_count = section.blocks.size -%}
+    {%- if slide_count == 0 -%}
+      {%- assign slide_count = 2 -%}
+    {%- endif -%}
+
+    {%- if slide_count > 1 -%}
+      <div class="image-slider__controls">
+        <button type="button" class="image-slider__btn image-slider__btn--prev" aria-label="Previous">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="image-slider__btn image-slider__btn--next" aria-label="Next">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      
+      <div class="image-slider__counter">
+        <span class="image-slider__current">1</span> / <span class="image-slider__total">{{ slide_count }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+.image-slider-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.image-slider__wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.image-slider__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+.image-slider__track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.image-slider__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+}
+.image-slider__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.image-slider__img, .image-slider__placeholder {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 767px) {
+  .image-slider__img {
+    aspect-ratio: auto;
+  }
+}
+.image-slider__placeholder {
+  background: #f3f4f6;
+  min-height: 300px;
+}
+.image-slider__placeholder svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+}
+.image-slider__controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+.image-slider__btn {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.9);
+}
+.image-slider__wrapper:hover .image-slider__btn {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+.image-slider__btn:hover {
+  background: rgba(0,0,0,0.7);
+}
+/* Ensure buttons are always visible on touch devices that do not support hover */
+@media (hover: none) {
+  .image-slider__btn {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+}
+.image-slider__counter {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.5rem;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+{% endstylesheet %}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sliders = document.querySelectorAll('.image-slider-section');
+  
+  sliders.forEach(slider => {
+    const track = slider.querySelector('.image-slider__track');
+    const slides = slider.querySelectorAll('.image-slider__slide');
+    const btnPrev = slider.querySelector('.image-slider__btn--prev');
+    const btnNext = slider.querySelector('.image-slider__btn--next');
+    const currentCounter = slider.querySelector('.image-slider__current');
+    
+    if (!track || slides.length <= 1) return;
+    
+    // Auto slider logic
+    let autoPlayInterval;
+    const startAutoPlay = () => {
+      autoPlayInterval = setInterval(() => {
+        // If at the end, scroll to beginning, else scroll next
+        if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 10) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: track.offsetWidth, behavior: 'smooth' });
+        }
+      }, 5000); // 5 seconds
+    };
+    const stopAutoPlay = () => clearInterval(autoPlayInterval);
+    
+    startAutoPlay();
+    
+    // Pause on hover or touch
+    slider.addEventListener('mouseenter', stopAutoPlay);
+    slider.addEventListener('mouseleave', startAutoPlay);
+    slider.addEventListener('touchstart', stopAutoPlay, {passive: true});
+    slider.addEventListener('touchend', startAutoPlay, {passive: true});
+
+    // Update counter on scroll
+    track.addEventListener('scroll', () => {
+      const scrollPos = track.scrollLeft;
+      const currentIndex = Math.round(scrollPos / track.offsetWidth);
+      if (currentCounter) {
+        currentCounter.textContent = currentIndex + 1;
+      }
+    });
+    
+    if (btnNext) {
+      btnNext.addEventListener('click', () => {
+        track.scrollBy({ left: track.offsetWidth, behavior: 'smooth' });
+      });
+    }
+    
+    if (btnPrev) {
+      btnPrev.addEventListener('click', () => {
+        track.scrollBy({ left: -track.offsetWidth, behavior: 'smooth' });
+      });
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Image Slider",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image (Optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

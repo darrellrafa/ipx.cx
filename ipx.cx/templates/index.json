@@ -2,11 +2,24 @@
   "sections": {
     "hero-banner": {
       "type": "hero-banner",
+      "disabled": true,
       "settings": {
         "badge_text": "Indonesia's #1 Slab Marketplace",
         "cta_primary_label": "Browse Market",
         "cta_secondary_label": "Start Selling"
       }
+    },
+    "image-slider": {
+      "type": "image-slider",
+      "blocks": {
+        "slide-1": {
+          "type": "slide"
+        },
+        "slide-2": {
+          "type": "slide"
+        }
+      },
+      "blocks_order": ["slide-1", "slide-2"]
     },
     "category-grid": {
       "type": "category-grid",
@@ -89,6 +102,7 @@
   },
   "order": [
     "hero-banner",
+    "image-slider",
     "category-grid",
     "featured-slab",
     "trust-banner",

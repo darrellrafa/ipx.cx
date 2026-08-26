@@ -45,7 +45,7 @@
       <nav class="ipx-header__nav" aria-label="Main navigation">
         <a href="{{ routes.root_url }}" class="ipx-header__nav-link {% if request.path == routes.root_url %}ipx-header__nav-link--active{% endif %}">Home</a>
         <a href="{{ routes.collections_url }}" class="ipx-header__nav-link {% if request.path contains '/collections' or request.path contains '/products' %}ipx-header__nav-link--active{% endif %}">Market</a>
-        <a href="/pages/sell" class="ipx-header__nav-link {% if request.path contains '/pages/sell' %}ipx-header__nav-link--active{% endif %}">Sell</a>
+        <a href="/pages/sell?view=sell" class="ipx-header__nav-link {% if request.path contains '/pages/sell?view=sell' %}ipx-header__nav-link--active{% endif %}">Sell</a>
       </nav>
 
       {%- comment -%} Desktop icon actions {%- endcomment -%}
